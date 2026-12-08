@@ -42,10 +42,13 @@ jobs:
       - name: Verify project registry
         run: pnpm run verify:projects
 
+      - name: Run all available project regression tests
+        run: pnpm run test:projects
+
       - name: Smoke test project runtime
         run: pnpm run smoke:projects
 
-      - name: Build production bundle
+      - name: Build production bundle (including ESLint)
         run: pnpm run build
 
       - name: Check production bundle budget
