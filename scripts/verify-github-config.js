@@ -34,6 +34,7 @@ function assertCiWorkflow() {
     'pnpm run sync:projects',
     'pnpm run verify:github',
     'pnpm run verify:projects',
+    'pnpm run test:projects',
     'pnpm run smoke:projects',
     'pnpm run build',
     'pnpm run budget:build',
@@ -92,6 +93,10 @@ function assertPackageScripts() {
 
   if (!String(scripts.validate || '').includes('npm run verify:github')) {
     fail('package.json validate script must include verify:github');
+  }
+
+  if (!String(scripts.validate || '').includes('npm run test:projects')) {
+    fail('package.json validate script must include test:projects');
   }
 }
 
